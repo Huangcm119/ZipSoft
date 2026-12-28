@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
 **Windows x64 · Test build · Simplified Chinese interface**
 
 ZipSoft is a small, native C++20 and Win32 archive manager. It works offline without ads, accounts, subscriptions or background services. It is independent of other archiver vendors.
+
+## Download · Windows x64 · 0.1.2
+
+| Build | Usage | Checksum |
+| --- | --- | --- |
+| **[Installer · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | Adds file associations and Explorer commands. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[Portable ZIP · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | Extract the entire ZIP and run `ZipSoft\ZipSoft.exe`. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[All versions](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · Both builds are unsigned.
 
 ## Everyday use
 
@@ -28,11 +37,11 @@ Follow the [Windows build guide](BUILD.md). With MinGW-w64, CMake, Ninja and Inn
 .\build.ps1 -Package
 ```
 
-The unsigned installer in `dist` installs for the current user and can update 0.1.0 in place. Running `ZipSoft.exe` beside `7z.dll` without setup leaves Explorer unchanged.
+The build puts both packages and their SHA-256 checksums in `dist`. The installer supports in-place upgrades from 0.1.0 and 0.1.1. The portable build leaves Explorer registration unchanged.
 
 ### File associations and Explorer commands
 
-Setup automatically registers all 31 file extensions in the Open dialog as “Open with” choices. Leave the finish-page option checked to open Windows Default Apps if any of the 19 regular archive types still need confirmation. The other 12 formats include installers, disk images and comics. They do not trigger the prompt. Select the defaults you want in Windows. If the page does not open directly, search for ZipSoft in Default Apps. Silent installs skip this prompt.
+Setup registers all 31 file extensions in the Open dialog as “Open with” choices. If Windows has no ZIP default and routes ZIP files to its app picker, the finish page offers to open a sample ZIP containing a text guide. Choose ZipSoft and click “Always”. Other unresolved archive associations can be set in Windows Default Apps. Only the 19 regular archive extensions trigger the check. Silent installs skip the prompts.
 
 In ZipSoft, go to **选项 → 查看文件关联状态** to check effective associations or **选项 → 默认打开方式** to change them in Windows. The classic Explorer menu is enabled by default and works even if another app handles double-clicks. Right-click one archive and choose **用 ZipSoft 解压到当前目录** to extract beside the archive, preserving internal folders and renaming conflicts. The progress window closes automatically. Windows 11 may put this command under “Show more options”.
 

@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
 **Versión de prueba para Windows x64 · Interfaz en chino simplificado**
 
 ZipSoft es un gestor ligero de archivos comprimidos desarrollado con C++20 y Win32. Funciona sin conexión, anuncios, cuentas, suscripciones ni servicios en segundo plano.
+
+## Descargas · Windows x64 · 0.1.2
+
+| Versión | Uso | Verificación |
+| --- | --- | --- |
+| **[Instalador · EXE · 4,51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | Registra los tipos de archivo y los comandos del Explorador. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[ZIP portátil · 2,92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | Extrae todo el ZIP y ejecuta `ZipSoft\ZipSoft.exe`. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[Todas las versiones](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · Ambas versiones se distribuyen sin firma digital.
 
 ## Primeros pasos
 

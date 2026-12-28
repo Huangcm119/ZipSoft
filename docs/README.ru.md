@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · **Русский** · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
 **Тестовая версия для Windows x64 · Интерфейс на упрощённом китайском**
 
 ZipSoft — компактный архиватор на C++20 и Win32. Работает без интернета, рекламы, регистрации, подписок и фоновых служб.
+
+## Скачать · Windows x64 · 0.1.2
+
+| Вариант | Как использовать | Контрольная сумма |
+| --- | --- | --- |
+| **[Установщик · EXE · 4,51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | Регистрирует типы файлов и команды Проводника. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[Переносной ZIP · 2,92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | Распакуйте весь ZIP и запустите `ZipSoft\ZipSoft.exe`. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[Все версии](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · Обе сборки без цифровой подписи.
 
 ## Начало работы
 

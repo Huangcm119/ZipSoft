@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · **العربية**
 
 **نسخة تجريبية لنظام Windows x64 بواجهة صينية مبسّطة**
 
 ZipSoft برنامج خفيف لإدارة الأرشيفات مبني باستخدام C++20 وWin32. يعمل دون اتصال بالإنترنت ولا يتطلب حسابًا أو اشتراكًا. لا يتضمن إعلانات أو خدمة تعمل في الخلفية.
+
+## تنزيل · Windows x64 · 0.1.2
+
+| النسخة | طريقة الاستخدام | التحقق |
+| --- | --- | --- |
+| **[برنامج التثبيت · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | يضيف ارتباطات الملفات وأوامر مستكشف الملفات. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[ملف ZIP محمول · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | استخرج كل محتويات ZIP ثم شغّل `ZipSoft\ZipSoft.exe`. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[جميع الإصدارات](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · النسختان دون توقيع رقمي.
 
 ## بدء الاستخدام
 

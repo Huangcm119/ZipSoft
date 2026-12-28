@@ -30,6 +30,7 @@
 #define SETTINGS 222
 #define HEREARC 223
 #define SHOWDEFAULTS 224
+#define CONFIRMZIP 225
 #define LIST 400
 #define TARGET 401
 #define PICK 402

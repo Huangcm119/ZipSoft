@@ -2,9 +2,18 @@
 
 **简体中文** · [English](docs/README.en.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Português](docs/README.pt-BR.md) · [Русский](docs/README.ru.md) · [हिन्दी](docs/README.hi.md) · [العربية](docs/README.ar.md)
 
-**Windows x64 · 0.1.1 测试版 · 简体中文界面**
+**Windows x64 · 0.1.2 测试版 · 简体中文界面**
 
 ZipSoft 是一个用 C++20 和 Win32 开发的桌面压缩工具。把压缩包拖进窗口就能浏览，选择一组文件就能新建 ZIP 或 7z。程序可离线使用，无广告、无账号、无订阅、无常驻服务。项目与其他压缩软件厂商无隶属关系。
+
+## 下载 · Windows x64 · 0.1.2
+
+| 版本 | 使用方式 | 校验文件 |
+| --- | --- | --- |
+| **[安装版 · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | 支持文件关联和资源管理器右键菜单。 | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[便携版 · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | 解压整个 ZIP，运行 `ZipSoft\ZipSoft.exe`。 | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[全部版本](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · 安装包和程序均未做代码签名。
 
 ## 日常使用
 
@@ -29,19 +38,19 @@ ZipSoft 是一个用 C++20 和 Win32 开发的桌面压缩工具。把压缩包�
 .\build.ps1 -Package
 ```
 
-安装包输出到 `dist`，可直接覆盖安装 0.1.0。按当前用户安装，无需预装 7-Zip。也可将构建目录中的 `ZipSoft.exe` 和 `7z.dll` 放在同一目录直接运行。便携运行不注册文件关联或右键菜单。
+构建脚本会在 `dist` 生成安装版、便携版和各自的 SHA-256 校验文件。安装版按当前用户安装，可直接升级 0.1.0 或 0.1.1，无需预装 7-Zip。便携版不注册文件关联或右键菜单。
 
 ### 文件关联和右键菜单
 
 1. 安装器自动为“打开压缩包”窗口列出的 31 种扩展名注册“打开方式”。默认启用经典右键菜单。Windows 11 可右键选择“显示更多选项”，其中有“解压到当前目录”“智能解压”和“解压到…”。即使双击使用其他应用，右键命令仍可用。
-2. 保持安装完成页的默认勾选，点击“完成”。如有常规压缩格式尚未默认交给 ZipSoft，程序会打开 Windows 默认应用设置。在支持的 Windows 11 上会直接进入 ZipSoft 页面，旧版系统可搜索 ZipSoft。选择需要的格式并确认。已有的默认选择由 Windows 保留。
+2. 安装结束时，如果 Windows 尚未指定 ZIP 的默认应用，且会弹出“打开方式”选择器，安装器会提供打开示例 ZIP 的选项。示例仅含一份使用说明。选择 ZipSoft 并点击“始终”即可确认。其他需要确认的情况可在 Windows 默认应用设置中处理。
 3. 打开“选项 → 查看文件关联状态”可查看实际生效的默认应用分类。需要调整时点“选项 → 默认打开方式”。静默安装只注册，不弹设置。
 
 关联检查覆盖 ZIP、7z、RAR、ZIPX、TAR、GZ、TGZ、XZ、TXZ、BZ2、TBZ、TBZ2、ZST、TZST、CAB、LZH、LHA、ARJ 和 LZMA。其余 12 种格式（001、ISO、WIM、APK、JAR、DEB、RPM、DMG、IMG、MSI、CBZ、CBR）也会注册，但不会单独触发设置提示。对于安装程序、镜像和电子书等，按需使用“打开方式”查看内容即可。
 
 ## 测试版边界
 
-- 当前以 Windows 11 x64 为测试平台。多语言版本仅覆盖说明文档。安装包未做代码签名。
+- 当前以 Windows 11 x64 为测试平台。多语言版本仅覆盖说明文档。
 - 经典右键命令支持单选。多文件请拖入窗口。向外拖放会使用临时目录，加密包和超过 512 MiB 的选择请使用“解压”。部分文档双击后可打开临时副本，修改不回写，副本可能保留在系统临时目录。
 - 解压跳过受限路径和识别出的链接。中途取消可能保留已完成的文件。复合 TAR 包需要临时空间，内层暂限 64 GiB 或临时盘剩余空间的一半，取较小值。
 - 当前版本不创建 RAR、ISO、标准分卷 ZIP 或自解压 EXE，不提供修复功能。对重要数据请保留备份。

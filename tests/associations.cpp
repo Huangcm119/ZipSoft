@@ -4,6 +4,13 @@
 using namespace ui;
 
 int wmain(){
+    const auto picker=L"C:\\Windows\\System32\\OpenWith.exe";
+    if(!offerZipExample(Handler::Unknown,picker,picker,true)||
+       offerZipExample(Handler::Unknown,L"Other.exe",picker,true)||
+       offerZipExample(Handler::Unknown,picker,picker,false)||
+       offerZipExample(Handler::Other,picker,picker,true)||
+       offerZipExample(Handler::ZipSoft,picker,picker,true)||
+       offerZipExample(Handler::Unknown,L"",L"",true))return 8;
     std::wstring filter;
     std::set<std::wstring> seen;
     for(auto ext:extensions){

@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
 **Windows x64 用テスト版 · 画面は簡体字中国語**
 
 ZipSoft は C++20 と Win32 で開発した軽量な圧縮・展開ツールです。オフラインで動作し、広告、アカウント登録、定期購入、常駐サービスはありません。
+
+## ダウンロード · Windows x64 · 0.1.2
+
+| 種類 | 使い方 | チェックサム |
+| --- | --- | --- |
+| **[インストーラー · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | ファイルの関連付けとエクスプローラーのメニューに対応します。 | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[ポータブル版 · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | ZIP 全体を展開し、`ZipSoft\ZipSoft.exe` を起動します。 | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[全バージョン](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · いずれもデジタル署名はありません。
 
 ## 基本操作
 

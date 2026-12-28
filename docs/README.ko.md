@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
 **Windows x64 시험판 · 중국어 간체 인터페이스**
 
 ZipSoft는 C++20과 Win32로 만든 가벼운 압축 프로그램입니다. 오프라인에서 실행되며 광고, 계정, 구독이나 상주 서비스가 없습니다.
+
+## 다운로드 · Windows x64 · 0.1.2
+
+| 버전 | 사용 방법 | 체크섬 |
+| --- | --- | --- |
+| **[설치 버전 · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | 파일 연결 및 탐색기 메뉴를 지원합니다. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[포터블 버전 · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | 전체 압축을 푼 후 `ZipSoft\ZipSoft.exe`를 실행하세요. | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[모든 버전](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · 두 버전 모두 디지털 서명이 없습니다.
 
 ## 사용 방법
 

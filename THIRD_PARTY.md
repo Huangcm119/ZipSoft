@@ -1,4 +1,4 @@
-# Third-party software in ZipSoft 0.1.1
+# Third-party software in ZipSoft 0.1.2
 
 The MIT license in this repository covers ZipSoft's own source and artwork. It does not replace the licenses of other projects.
 
@@ -6,7 +6,7 @@ The MIT license in this repository covers ZipSoft's own source and artwork. It d
 
 ZipSoft loads an unmodified, replaceable copy of the 64-bit `7z.dll` from [7-Zip](https://www.7-zip.org/), copyright © 1999–2026 Igor Pavlov. Its components use GNU LGPL 2.1 or later, BSD 2-clause, BSD 3-clause and the additional unRAR restriction. The RAR decoder may not be used to recreate the proprietary RAR compression algorithm. ZipSoft does not write RAR files.
 
-The installer includes the corresponding source archive `licenses/7zip-source.7z`, the original notices `licenses/7zip.txt` and `licenses/unRarLicense.txt`, and the LGPL text `licenses/LGPL-2.1.txt`. The same [upstream release](https://github.com/ip7z/7zip/releases/tag/26.06) supplies the headers used at build time. The DLL can be replaced with a compatible build. No restriction on debugging modifications to the library is imposed by ZipSoft.
+Both the installer and the portable ZIP include the corresponding source archive `licenses/7zip-source.7z`, the original notices `licenses/7zip.txt` and `licenses/unRarLicense.txt`, and the LGPL text `licenses/LGPL-2.1.txt`. The same [upstream release](https://github.com/ip7z/7zip/releases/tag/26.06) supplies the headers used at build time. The DLL can be replaced with a compatible build. No restriction on debugging modifications to the library is imposed by ZipSoft.
 
 ## Build and packaging
 

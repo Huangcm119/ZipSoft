@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
 **Windows x64 · 測試版 · 簡體中文介面**
 
 ZipSoft 是使用 C++20 與 Win32 開發的輕量壓縮工具。可離線操作，無廣告、帳號、訂閱或常駐服務。
+
+## 下載 · Windows x64 · 0.1.2
+
+| 版本 | 使用方式 | 校驗檔 |
+| --- | --- | --- |
+| **[安裝版 · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | 支援檔案關聯及檔案總管右鍵選單。 | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[可攜版 · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | 完整解壓縮後執行 `ZipSoft\ZipSoft.exe`。 | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[所有版本](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · 安裝程式與應用程式均未簽章。
 
 ## 常用操作
 

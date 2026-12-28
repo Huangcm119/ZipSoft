@@ -8,8 +8,8 @@ LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
 APPICON ICON "zipsoft.ico"
 
 1 VERSIONINFO
- FILEVERSION 0,1,1,0
- PRODUCTVERSION 0,1,1,0
+ FILEVERSION 0,1,2,0
+ PRODUCTVERSION 0,1,2,0
  FILETYPE VFT_APP
 BEGIN
  BLOCK "StringFileInfo"
@@ -18,8 +18,8 @@ BEGIN
   BEGIN
    VALUE "ProductName", "ZipSoft\0"
    VALUE "FileDescription", "ZipSoft 压缩文件管理器\0"
-   VALUE "FileVersion", "0.1.1\0"
-   VALUE "ProductVersion", "0.1.1\0"
+   VALUE "FileVersion", "0.1.2\0"
+   VALUE "ProductVersion", "0.1.2\0"
    VALUE "OriginalFilename", "ZipSoft.exe\0"
    VALUE "LegalCopyright", "Copyright 2026 ZipSoft contributors\0"
   END
@@ -68,6 +68,7 @@ BEGIN
  END
  POPUP "选项(&O)"
  BEGIN
+  MENUITEM "确认 ZIP 打开方式...",CONFIRMZIP
   MENUITEM "默认打开方式...",SETTINGS
   MENUITEM "查看文件关联状态",SHOWDEFAULTS
  END

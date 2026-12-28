@@ -2,6 +2,16 @@ $ErrorActionPreference = 'Stop'
 $build = Join-Path $PSScriptRoot '..\build'
 $script = [IO.File]::ReadAllText((Join-Path $build 'setup-expanded.iss'))
 $types = [regex]::Matches([IO.File]::ReadAllText((Join-Path $build 'formats.hpp')), '\*\.([a-z0-9]+)')
+if ($script -notmatch '(?m)^Filename: .*--confirm-zip.*Check: ShowZipPicker; Flags: nowait postinstall skipifsilent\s*$') {
+    throw 'Missing ZIP chooser action'
+}
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$sample = [IO.Compression.ZipFile]::OpenRead((Join-Path $build 'ZipSoft.zip'))
+try {
+    if ($sample.Entries.Count -ne 1 -or $sample.Entries[0].FullName -ne 'ZipSoft.txt' -or !$sample.Entries[0].Length) {
+        throw 'Expected only ZipSoft.txt in the ZIP sample'
+    }
+} finally { $sample.Dispose() }
 if (!$types.Count -or $script.Contains('UserChoice')) { throw 'Invalid file associations' }
 if ($script -notmatch '(?m)^Filename: .*--setup-associations.*Flags: nowait postinstall skipifsilent\s*$') {
     throw 'The finish page must offer default-app confirmation and skip it on silent installs'

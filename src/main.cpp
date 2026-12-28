@@ -98,7 +98,7 @@ void paint(HWND h){
     }
     background(dc,{0,b,w,clientH},RGB(246,249,252));line(0,b,w,b+1);
     W left=lastNote.empty()?(loaded()?summary:L"就绪"):lastNote;
-    W right=loaded()?L"压缩包大小  "+bytes(arc.bytes):L"ZipSoft  0.1.1  ·  x64";
+    W right=loaded()?L"压缩包大小  "+bytes(arc.bytes):L"ZipSoft  0.1.2  ·  x64";
     label(dc,{px(14),b,w-px(186),clientH},left,small,muted,DT_LEFT);
     label(dc,{w-px(184),b,w-px(14),clientH},right,small,muted,DT_RIGHT);
     EndPaint(h,&ps);
@@ -344,6 +344,7 @@ void command(int id){
     switch(id){
     case EXITAPP:DestroyWindow(mainWin);return;
     case SETTINGS:defaultSettings(mainWin);return;
+    case CONFIRMZIP:confirmZip(mainWin);return;
     case SHOWDEFAULTS:{
         auto d=queryDefaults();
         W text=L"默认使用 ZipSoft 打开（"+to_wstring(d.total)+L" / "+to_wstring(std::size(extensions))+L"）\n";
@@ -354,7 +355,7 @@ void command(int id){
         info(mainWin,text);
         return;
     }
-    case SHOWABOUT:info(mainWin,L"ZipSoft  0.1.1   ·   Windows x64 测试版\n\n轻量开源压缩文件管理器\n项目代码采用 MIT 许可。使用 7-Zip 26.06，许可详见安装目录 licenses 文件夹。\n\nhttps://github.com/Huangcm119/ZipSoft");return;
+    case SHOWABOUT:info(mainWin,L"ZipSoft  0.1.2   ·   Windows x64 测试版\n\n轻量开源压缩文件管理器\n项目代码采用 MIT 许可。使用 7-Zip 26.06，许可详见安装目录 licenses 文件夹。\n\nhttps://github.com/Huangcm119/ZipSoft");return;
     case OPENARC:case HOMEOPEN:{
         auto p=choose(mainWin,false,false,true);if(!p.empty())openArchive(p.front());return;
     }
@@ -589,10 +590,16 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show){
         else commandFiles.emplace_back(argv[i]);
     }
     LocalFree(argv);
-    if(startupCmd==L"--extract-here"||startupCmd==L"--setup-associations"){
+    if(startupCmd==L"--extract-here"||startupCmd==L"--setup-associations"||
+       startupCmd==L"--confirm-zip"||startupCmd==L"--association-plan"){
         int rc=2;
         if(startupCmd==L"--setup-associations")
             rc=(queryDefaults().confirmed()||defaultSettings(nullptr))?0:1;
+        else if(startupCmd==L"--association-plan"){
+            auto d=queryDefaults();
+            rc=d.confirmed()?0:zipExample(d.zip).empty()?10:11;
+        }
+        else if(startupCmd==L"--confirm-zip")rc=confirmZip(nullptr)?0:1;
         else if(commandFiles.size()==1)rc=extractHere(commandFiles.front());
         Gdiplus::GdiplusShutdown(token);OleUninitialize();return rc;
     }

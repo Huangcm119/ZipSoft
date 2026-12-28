@@ -1,10 +1,19 @@
-# ZipSoft 0.1.1
+# ZipSoft 0.1.2
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · **हिन्दी** · [العربية](README.ar.md)
 
 **Windows x64 के लिए परीक्षण संस्करण · इंटरफ़ेस सरलीकृत चीनी में है**
 
 ZipSoft एक हल्का आर्काइव प्रबंधक है जिसे C++20 और Win32 से बनाया गया है। यह ऑफ़लाइन चलता है। इसमें विज्ञापन, खाता, सदस्यता या पृष्ठभूमि में चलने वाली सेवा नहीं है।
+
+## डाउनलोड · Windows x64 · 0.1.2
+
+| संस्करण | उपयोग | चेकसम |
+| --- | --- | --- |
+| **[इंस्टॉलर · EXE · 4.51 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe)** | फ़ाइल असोसिएशन और एक्सप्लोरर मेनू जोड़ता है। | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Setup.exe.sha256) |
+| **[पोर्टेबल ZIP · 2.92 MiB](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip)** | पूरा ZIP निकालें और `ZipSoft\ZipSoft.exe` चलाएँ। | [SHA-256](https://raw.githubusercontent.com/Huangcm119/ZipSoft/release/packages/0.1.2/ZipSoft-0.1.2-x64-Portable.zip.sha256) |
+
+[सभी संस्करण](https://github.com/Huangcm119/ZipSoft/tree/release/packages) · दोनों संस्करणों पर डिजिटल हस्ताक्षर नहीं हैं।
 
 ## शुरुआत कैसे करें
 
