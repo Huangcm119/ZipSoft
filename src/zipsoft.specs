@@ -1,0 +1,4 @@
+*endfile:
+crtend.o%s
+
+# ZipSoft supplies its own application manifest in app.rc.

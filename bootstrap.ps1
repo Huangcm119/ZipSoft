@@ -18,3 +18,4 @@ if ($LASTEXITCODE) { throw 'Windows tar could not extract the 7-Zip package' }
 if ((Get-FileHash -LiteralPath 'deps/7z.dll').Hash -ne '500DB9EB17F3C21B729BA41DD02ECFE1823DA05028C7E4BA129084CC74CC364E') { throw 'Unexpected 7z.dll' }
 & .\deps\7z.exe x .\deps\7zip-source.7z -odeps\headers '-ir!*.h' '-ir!DOC\*' -y
 if ($LASTEXITCODE) { throw '7-Zip header extraction failed' }
+& .\assets\icon.ps1

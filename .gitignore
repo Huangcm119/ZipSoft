@@ -3,6 +3,7 @@
 /dist/
 /research/
 /installer/ChineseSimplified.isl
+/assets/zipsoft.ico
 *.user
 /.vs/
 /.vscode/
