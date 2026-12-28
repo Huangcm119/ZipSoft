@@ -17,7 +17,8 @@ if (!$Iscc) {
 if (!$Iscc) {throw 'Supply -Iscc with the path to the Inno Setup 6 compiler'}
 & $Iscc '.\installer\ZipSoft.iss'
 if ($LASTEXITCODE) {throw 'Installer build failed'}
-$setup = Get-Item -LiteralPath 'dist\ZipSoft-0.1.0-x64-Setup.exe'
+& .\tests\installer.ps1
+$setup = Get-Item -LiteralPath 'dist\ZipSoft-0.1.1-x64-Setup.exe'
 $sha = (Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash
 [IO.File]::WriteAllText(($setup.FullName + '.sha256'), ($sha + '  ' + $setup.Name + [Environment]::NewLine), [Text.Encoding]::ASCII)
 Write-Output "$($setup.Name)  $sha"

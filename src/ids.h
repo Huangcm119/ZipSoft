@@ -28,6 +28,8 @@
 #define OPENITEM 220
 #define COPYNAME 221
 #define SETTINGS 222
+#define HEREARC 223
+#define SHOWDEFAULTS 224
 #define LIST 400
 #define TARGET 401
 #define PICK 402

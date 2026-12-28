@@ -1,4 +1,4 @@
-# ZipSoft 0.1.0
+# ZipSoft 0.1.1
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · **हिन्दी** · [العربية](README.ar.md)
 
@@ -17,6 +17,8 @@ ZipSoft एक हल्का आर्काइव प्रबंधक ह�
 RAR, RAR5, TAR, TGZ, TBZ2, TXZ, GZ, XZ, ISO, CAB, LZH और कुछ ZIPX फ़ाइलें भी खोली जा सकती हैं। सभी भाग एक फ़ोल्डर में रखें और `.7z.001` या मानक विभाजित ZIP की आखिरी `.zip` फ़ाइल खोलें।
 
 ## बिल्ड और इंस्टॉलेशन
+
+इंस्टॉलर 31 एक्सटेंशन के लिए ZipSoft को «Open with» में जोड़ता है और ज़रूरत पड़ने पर डिफ़ॉल्ट ऐप की पुष्टि के लिए Windows सेटिंग खोलता है। पुराने मेनू में «用 ZipSoft 解压到当前目录» चुनने पर फ़ाइलें आर्काइव वाले फ़ोल्डर में निकलती हैं और एक जैसे नाम अपने आप बदल जाते हैं।
 
 [बिल्ड निर्देश](BUILD.md) के अनुसार `.\build.ps1 -Package` चलाएँ। `dist` में बिना डिजिटल हस्ताक्षर वाला इंस्टॉलर मिलेगा। यह मौजूदा उपयोगकर्ता के लिए इंस्टॉल करता है। Windows 11 में पुराने मेनू के लिए “Show more options” चुनें। डिफ़ॉल्ट ऐप की पुष्टि Windows में करें।
 

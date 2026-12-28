@@ -1,4 +1,4 @@
-# Third-party software in ZipSoft 0.1.0
+# Third-party software in ZipSoft 0.1.1
 
 The MIT license in this repository covers ZipSoft's own source and artwork. It does not replace the licenses of other projects.
 

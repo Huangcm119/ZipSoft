@@ -1,5 +1,6 @@
 #pragma once
 #include "engine.hpp"
+#include "formats.hpp"
 #include <commctrl.h>
 #include <shlobj.h>
 #include <shellapi.h>
@@ -49,7 +50,6 @@ Paths dropList(HDROP drop){
     }
     DragFinish(drop);return files;
 }
-constexpr auto formats=L"*.zip;*.7z;*.rar;*.zipx;*.001;*.tar;*.gz;*.tgz;*.xz;*.txz;*.bz2;*.tbz;*.tbz2;*.zst;*.tzst;*.iso;*.cab;*.wim;*.lzh;*.lha;*.apk;*.jar;*.arj;*.deb;*.rpm;*.dmg;*.img;*.msi;*.lzma;*.cbz;*.cbr";
 Paths choose(HWND h,bool folder=false,bool many=false,bool archive=false){
     IFileOpenDialog* dlg=nullptr;
     Paths paths;

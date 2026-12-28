@@ -1,4 +1,4 @@
-﻿#define Version "0.1.0"
+﻿#define Version "0.1.1"
 [Setup]
 AppId={{8FE27ED3-708A-4AA8-9FE1-67194AE73612}
 AppName=ZipSoft
@@ -45,7 +45,7 @@ Source: "..\deps\7zip-source.7z"; DestDir: "{app}\licenses"; Flags: ignoreversio
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "快捷方式"; Flags: unchecked
-Name: "explorer"; Description: "在资源管理器经典右键菜单中添加压缩和解压命令"; GroupDescription: "资源管理器"
+Name: "explorer"; Description: "在经典右键菜单中添加“解压到当前目录”、智能解压和压缩命令"; GroupDescription: "资源管理器"
 
 [Icons]
 Name: "{userprograms}\ZipSoft"; Filename: "{app}\ZipSoft.exe"
@@ -53,5 +53,9 @@ Name: "{userdesktop}\ZipSoft"; Filename: "{app}\ZipSoft.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\ZipSoft.exe"; Description: "启动 ZipSoft"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ZipSoft.exe"; Parameters: "--setup-associations"; Description: "如需确认默认打开方式，自动打开 Windows 设置"; Flags: nowait postinstall skipifsilent
 
 #include "associations.iss"
+
+; Test the expanded registry and command lines without touching the user's shell.
+#expr SaveToFile(AddBackslash(SourcePath) + "..\build\setup-expanded.iss")

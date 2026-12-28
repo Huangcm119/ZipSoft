@@ -1,4 +1,4 @@
-# ZipSoft 0.1.0
+# ZipSoft 0.1.1
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
@@ -17,6 +17,8 @@ ZipSoft는 C++20과 Win32로 만든 가벼운 압축 프로그램입니다. 오�
 RAR, RAR5, TAR, TGZ, TBZ2, TXZ, GZ, XZ, ISO, CAB, LZH 및 일부 ZIPX도 읽을 수 있습니다. 분할 파일은 한 폴더에 두고 `.7z.001` 또는 표준 분할 ZIP의 마지막 `.zip`을 엽니다.
 
 ## 빌드와 설치
+
+설치 시 확장자 31개에 대해 ‘연결 프로그램’에 등록하고 필요하면 Windows 기본 앱 설정을 엽니다. 기존 메뉴의 ‘用 ZipSoft 解压到当前目录’를 선택하면 압축 파일이 있는 폴더에 풀고 중복되는 이름은 자동으로 변경합니다.
 
 [빌드 안내](BUILD.md)에 따라 `.\build.ps1 -Package`를 실행하면 `dist`에 서명되지 않은 설치 프로그램이 생성됩니다. 현재 사용자에게만 설치됩니다. Windows 11에서는 ‘더 많은 옵션 표시’에서 기존 메뉴를 찾을 수 있습니다. 기본 앱은 사용자가 직접 선택해야 합니다.
 

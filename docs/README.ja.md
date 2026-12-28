@@ -1,4 +1,4 @@
-# ZipSoft 0.1.0
+# ZipSoft 0.1.1
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
@@ -17,6 +17,8 @@ ZipSoft は C++20 と Win32 で開発した軽量な圧縮・展開ツールで�
 RAR、RAR5、TAR、TGZ、TBZ2、TXZ、GZ、XZ、ISO、CAB、LZH、一部の ZIPX も読み込めます。分割書庫は全ファイルを同じ場所に置き、`.7z.001` または標準分割 ZIP の末尾の `.zip` を開きます。
 
 ## ビルドとインストール
+
+インストール時に 31 種類の拡張子を「プログラムから開く」に登録し、必要に応じて Windows の既定のアプリ設定を開きます。従来の右クリックメニューで「用 ZipSoft 解压到当前目录」を選ぶと、書庫と同じ場所に展開し、同名ファイルには別名を付けます。
 
 [ビルド手順](BUILD.md)に従って `.\build.ps1 -Package` を実行すると、`dist` に未署名のインストーラーが生成されます。対象は現在のユーザーです。Windows 11 の従来のメニューは「その他のオプションを確認」にあります。既定のアプリは Windows で指定してください。
 

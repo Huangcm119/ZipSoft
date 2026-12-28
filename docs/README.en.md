@@ -1,4 +1,4 @@
-# ZipSoft 0.1.0
+# ZipSoft 0.1.1
 
 [简体中文](../README.md) · **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
@@ -28,7 +28,13 @@ Follow the [Windows build guide](BUILD.md). With MinGW-w64, CMake, Ninja and Inn
 .\build.ps1 -Package
 ```
 
-The unsigned installer in `dist` installs for the current user. You can opt into the desktop shortcut, classic Explorer verbs and Windows default app settings. Windows 11 may put the verbs under “Show more options”. Windows asks you to confirm default file handlers. For a local build, run `ZipSoft.exe` beside `7z.dll`.
+The unsigned installer in `dist` installs for the current user and can update 0.1.0 in place. Running `ZipSoft.exe` beside `7z.dll` without setup leaves Explorer unchanged.
+
+### File associations and Explorer commands
+
+Setup automatically registers all 31 file extensions in the Open dialog as “Open with” choices. Leave the finish-page option checked to open Windows Default Apps if any of the 19 regular archive types still need confirmation. The other 12 formats include installers, disk images and comics. They do not trigger the prompt. Select the defaults you want in Windows. If the page does not open directly, search for ZipSoft in Default Apps. Silent installs skip this prompt.
+
+In ZipSoft, go to **选项 → 查看文件关联状态** to check effective associations or **选项 → 默认打开方式** to change them in Windows. The classic Explorer menu is enabled by default and works even if another app handles double-clicks. Right-click one archive and choose **用 ZipSoft 解压到当前目录** to extract beside the archive, preserving internal folders and renaming conflicts. The progress window closes automatically. Windows 11 may put this command under “Show more options”.
 
 ## Test build limitations
 

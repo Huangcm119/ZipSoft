@@ -1,4 +1,4 @@
-# ZipSoft 0.1.0
+# ZipSoft 0.1.1
 
 [简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
@@ -17,6 +17,8 @@ ZipSoft es un gestor ligero de archivos comprimidos desarrollado con C++20 y Win
 También lee RAR, RAR5, TAR, TGZ, TBZ2, TXZ, GZ, XZ, ISO, CAB, LZH y algunas variantes de ZIPX. Guarda los volúmenes juntos y abre `.7z.001` o el último `.zip` de un ZIP dividido estándar.
 
 ## Compilación e instalación
+
+El instalador registra 31 extensiones en «Abrir con» y abre la configuración de Windows cuando hace falta confirmar las aplicaciones predeterminadas. En el menú clásico, «用 ZipSoft 解压到当前目录» extrae en la carpeta del archivo y cambia automáticamente los nombres repetidos.
 
 Sigue la [guía de compilación](BUILD.md) y ejecuta `.\build.ps1 -Package`. El instalador sin firma de `dist` se aplica al usuario actual. En Windows 11, los comandos clásicos aparecen en «Mostrar más opciones». Confirma las aplicaciones predeterminadas en Windows.
 

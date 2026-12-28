@@ -1,4 +1,5 @@
 #include "dialogs.hpp"
+#include "associations.hpp"
 #include "paint.hpp"
 #include <map>
 #include <set>
@@ -97,7 +98,7 @@ void paint(HWND h){
     }
     background(dc,{0,b,w,clientH},RGB(246,249,252));line(0,b,w,b+1);
     W left=lastNote.empty()?(loaded()?summary:L"就绪"):lastNote;
-    W right=loaded()?L"压缩包大小  "+bytes(arc.bytes):L"ZipSoft  0.1.0  ·  x64";
+    W right=loaded()?L"压缩包大小  "+bytes(arc.bytes):L"ZipSoft  0.1.1  ·  x64";
     label(dc,{px(14),b,w-px(186),clientH},left,small,muted,DT_LEFT);
     label(dc,{w-px(184),b,w-px(14),clientH},right,small,muted,DT_RIGHT);
     EndPaint(h,&ps);
@@ -109,7 +110,7 @@ void commands(){
         EnableMenuItem(GetMenu(mainWin),id,MF_BYCOMMAND|(yes?MF_ENABLED:MF_GRAYED));
         if(auto ctrl=widget(id))EnableWindow(ctrl,yes);
     };
-    for(int id:{EXTRACT,SMART,TESTARC,REFRESHARC,SHOWINFO,CLOSEARC,FINDFILE,SELALL})active(id,open);
+    for(int id:{EXTRACT,HEREARC,SMART,TESTARC,REFRESHARC,SHOWINFO,CLOSEARC,FINDFILE,SELALL})active(id,open);
     active(CODEPAGE,open&&(arc.format==L"zip"||arc.format==L"tar"));
     active(ADDARC,canEdit);active(ADDDIR,canEdit);
     active(DELARC,canEdit&&n);active(RENAMEARC,canEdit&&n==1);active(COPYNAME,n==1);
@@ -265,8 +266,21 @@ void unpack(bool smart,bool here=false){
         W s=L"已解压 "+to_wstring(result.files)+L" 个文件";
         if(result.skipped){s+=L"，跳过 "+to_wstring(result.skipped)+L" 项（链接、受限路径或重名文件）";info(mainWin,s,MB_ICONWARNING);}
         status(s+L"    "+result.root.wstring());
-        if(d.after)showDir(result.root);
+        if(d.after&&!here)showDir(result.root);
     }
+}
+// Explorer already displays the destination. Keep only the progress window.
+int extractHere(const Path& path){
+    ExtractResult result;
+    if(!run(L"解压到当前目录",[&](Job& j){
+        auto source=inspect(path,0,j);
+        ExtractOptions opt;
+        opt.dest=source.path.parent_path();
+        result=extract(source,opt,j);
+    }))return 1;
+    if(result.skipped)info(nullptr,L"已解压 "+to_wstring(result.files)+L" 个文件，跳过 "+
+        to_wstring(result.skipped)+L" 项（链接或受限路径）。",MB_ICONWARNING);
+    return 0;
 }
 void testArchive(){
     ExtractOptions opt;opt.test=true;
@@ -329,11 +343,18 @@ void encoding(){
 void command(int id){
     switch(id){
     case EXITAPP:DestroyWindow(mainWin);return;
-    case SETTINGS:
-        if((INT_PTR)ShellExecuteW(mainWin,L"open",L"ms-settings:defaultapps?registeredAppUser=ZipSoft",nullptr,nullptr,SW_NORMAL)<=32)
-            ShellExecuteW(mainWin,L"open",L"ms-settings:defaultapps",nullptr,nullptr,SW_NORMAL);
+    case SETTINGS:defaultSettings(mainWin);return;
+    case SHOWDEFAULTS:{
+        auto d=queryDefaults();
+        W text=L"默认使用 ZipSoft 打开（"+to_wstring(d.total)+L" / "+to_wstring(std::size(extensions))+L"）\n";
+        text+=d.ours.empty()?L"暂无":d.ours;
+        if(!d.other.empty())text+=L"\n\n使用其他应用\n"+d.other;
+        if(!d.unknown.empty())text+=L"\n\n未设置或无法确认\n"+d.unknown;
+        text+=L"\n\n可在“选项 → 默认打开方式”中更改。";
+        info(mainWin,text);
         return;
-    case SHOWABOUT:info(mainWin,L"ZipSoft  0.1.0   ·   Windows x64 测试版\n\n轻量开源压缩文件管理器\n项目代码采用 MIT 许可。使用 7-Zip 26.06，许可详见安装目录 licenses 文件夹。\n\nhttps://github.com/Huangcm119/ZipSoft");return;
+    }
+    case SHOWABOUT:info(mainWin,L"ZipSoft  0.1.1   ·   Windows x64 测试版\n\n轻量开源压缩文件管理器\n项目代码采用 MIT 许可。使用 7-Zip 26.06，许可详见安装目录 licenses 文件夹。\n\nhttps://github.com/Huangcm119/ZipSoft");return;
     case OPENARC:case HOMEOPEN:{
         auto p=choose(mainWin,false,false,true);if(!p.empty())openArchive(p.front());return;
     }
@@ -344,6 +365,7 @@ void command(int id){
     switch(id){
     case CLOSEARC:arc={};display();break;
     case EXTRACT:unpack(false);break;
+    case HEREARC:unpack(false,true);break;
     case SMART:unpack(true);break;
     case TESTARC:testArchive();break;
     case OPENITEM:openItem();break;
@@ -430,6 +452,7 @@ void contextMenu(){
     auto add=[&](int i,const wchar_t* s,bool enabled=true){AppendMenuW(m,MF_STRING|(enabled?0:MF_GRAYED),i,s);};
     if(selectedCount())add(OPENITEM,L"打开");
     add(EXTRACT,selectedCount()?L"解压选中项目...":L"解压到...");
+    add(HEREARC,L"解压整个压缩包到当前目录");
     add(SMART,L"智能解压整个压缩包");add(TESTARC,L"测试压缩包");
     AppendMenuW(m,MF_SEPARATOR,0,nullptr);
     add(ADDARC,L"添加文件...",arc.editable);
@@ -520,7 +543,6 @@ void startup(){
     }
     if(openArchive(commandFiles.front())){
         if(startupCmd==L"--extract-smart")unpack(true);
-        else if(startupCmd==L"--extract-here")unpack(false,true);
         else if(startupCmd==L"--extract")unpack(false);
         else if(startupCmd==L"--test")testArchive();
     }
@@ -567,6 +589,13 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show){
         else commandFiles.emplace_back(argv[i]);
     }
     LocalFree(argv);
+    if(startupCmd==L"--extract-here"||startupCmd==L"--setup-associations"){
+        int rc=2;
+        if(startupCmd==L"--setup-associations")
+            rc=(queryDefaults().confirmed()||defaultSettings(nullptr))?0:1;
+        else if(commandFiles.size()==1)rc=extractHere(commandFiles.front());
+        Gdiplus::GdiplusShutdown(token);OleUninitialize();return rc;
+    }
     dpi=GetDpiForSystem();
     WNDCLASSEXW wc{sizeof(wc)};wc.lpszClassName=L"ZipSoft.Native";wc.hInstance=instance;
     wc.hIcon=LoadIconW(app,MAKEINTRESOURCEW(APPICON));wc.hIconSm=(HICON)LoadImageW(app,MAKEINTRESOURCEW(APPICON),IMAGE_ICON,px(16),px(16),0);

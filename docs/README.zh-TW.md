@@ -1,4 +1,4 @@
-# ZipSoft 0.1.0
+# ZipSoft 0.1.1
 
 [简体中文](../README.md) · [English](README.en.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
 
@@ -17,6 +17,8 @@ ZipSoft 是使用 C++20 與 Win32 開發的輕量壓縮工具。可離線操作�
 支援讀取 RAR、RAR5、TAR、TGZ、TBZ2、TXZ、GZ、XZ、ISO、CAB、LZH 和部分 ZIPX。分割檔放在同一個資料夾，開啟 `.7z.001` 或標準分割 ZIP 的最後一個 `.zip`。
 
 ## 建置與安裝
+
+安裝時會自動將 31 種副檔名註冊至「開啟檔案」的應用程式清單，必要時開啟 Windows 設定供您確認預設程式。從傳統右鍵選單選取「用 ZipSoft 解压到当前目录」，即可解壓縮至封存檔所在的資料夾，遇到同名檔案時會自動重新命名。
 
 依照[建置指南](BUILD.md)執行 `.\build.ps1 -Package`，在 `dist` 找到未簽章的安裝程式。僅為目前使用者安裝。Windows 11 的傳統右鍵選單可能位於「顯示其他選項」，預設應用程式需要自行確認。
 
