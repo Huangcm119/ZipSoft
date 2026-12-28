@@ -480,7 +480,7 @@ Archive inspect(const Path& path,int cp,Job& j){
         Prop t;o.ar->GetProperty(i,kpidMTime,&t);
         if(t.vt==VT_FILETIME)e.time=t.filetime;
         auto attrs=o.num(i,kpidAttrib);
-        e.unsafe=!safeName(e.name)||(attrs&FILE_ATTRIBUTE_REPARSE_POINT)||(o.num(i,kpidPosixAttrib)&0170000)==0120000||
+        e.unsafe=!safeName(e.name)||(attrs&FILE_ATTRIBUTE_REPARSE_POINT)||((attrs>>16)&0170000)==0120000||(o.num(i,kpidPosixAttrib)&0170000)==0120000||
             o.num(i,kpidIsAltStream)||!o.text(i,kpidSymLink).empty()||!o.text(i,kpidHardLink).empty();
         if(e.encrypted||e.unsafe||(result.editable&&!o.text(i,kpidComment).empty()))result.editable=false;
         j.done=i+1;

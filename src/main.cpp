@@ -19,7 +19,7 @@ std::vector<Row> rows;
 Archive arc;
 W folder,summary,lastNote;
 int sortCol=0;
-bool reverseOrder=false,refreshing=false,hasSelection=false;
+bool reverseOrder=false,refreshing=false;
 HWND list,tree,search,address;
 HIMAGELIST images;
 std::map<W,HTREEITEM> branches;
@@ -104,15 +104,17 @@ void paint(HWND h){
 }
 void commands(){
     bool open=loaded(),canEdit=open&&arc.editable;
-    int n=selectedCount();hasSelection=n!=0;
+    int n=selectedCount();
     auto active=[&](int id,bool yes){
         EnableMenuItem(GetMenu(mainWin),id,MF_BYCOMMAND|(yes?MF_ENABLED:MF_GRAYED));
         if(auto ctrl=widget(id))EnableWindow(ctrl,yes);
     };
-    for(int id:{EXTRACT,SMART,TESTARC,CODEPAGE,REFRESHARC,SHOWINFO,CLOSEARC,FINDFILE,SELALL})active(id,open);
+    for(int id:{EXTRACT,SMART,TESTARC,REFRESHARC,SHOWINFO,CLOSEARC,FINDFILE,SELALL})active(id,open);
+    active(CODEPAGE,open&&(arc.format==L"zip"||arc.format==L"tar"));
     active(ADDARC,canEdit);active(ADDDIR,canEdit);
     active(DELARC,canEdit&&n);active(RENAMEARC,canEdit&&n==1);active(COPYNAME,n==1);
-    active(UPDIR,!folder.empty());active(UPBTN,!folder.empty());
+    bool up=open&&(!folder.empty()||GetWindowTextLengthW(search)>0);
+    active(UPDIR,up);active(UPBTN,up);
     if(!refreshing)status(n?L"已选择 "+to_wstring(n)+L" 项":L"");
 }
 void populateTree(){
@@ -381,6 +383,47 @@ void command(int id){
     }break;
     }
 }
+// Materialize only the selected entries for the duration of a shell copy.
+// Dragging very large selections would require a second full copy on disk.
+void dragSelection(){
+    ExtractOptions o;o.ids=selected();
+    if(o.ids.empty())return;
+    if(getText(search).empty())o.strip=folder;
+    o.limit=512ULL<<20;
+    U64 total=0;
+    for(auto id:o.ids){
+        const auto& e=arc.items[id];
+        if(e.encrypted||e.unsafe||e.size>o.limit-total){
+            status(L"所选文件过大、已加密或包含受限路径，请使用“解压”按钮。");return;
+        }
+        total+=e.size;
+    }
+    GUID id{};if(FAILED(CoCreateGuid(&id)))return;
+    wchar_t name[48];StringFromGUID2(id,name,48);
+    o.dest=fs::temp_directory_path()/(L"ZipSoft-drag-"+W(name));
+    if(!fs::create_directory(o.dest))return;
+    struct Scratch {
+        Path dir;
+        ~Scratch(){std::error_code ec;fs::remove_all(dir,ec);}
+    } scratch{o.dest};
+    bool ok=run(L"准备拖放",[&](Job& j){extract(arc,o,j);});
+    if(!ok||!(GetAsyncKeyState(VK_LBUTTON)&0x8000))return;
+    std::vector<PIDLIST_ABSOLUTE> items;
+    std::vector<PCUITEMID_CHILD> children;
+    for(const auto& e:fs::directory_iterator(o.dest)){
+        auto pidl=ILCreateFromPathW(e.path().c_str());
+        if(pidl){items.push_back(pidl);children.push_back(ILFindLastID(pidl));}
+    }
+    auto parent=ILCreateFromPathW(o.dest.c_str());
+    IDataObject* data=nullptr;
+    if(parent&&!children.empty()&&SUCCEEDED(SHCreateDataObject(parent,UINT(children.size()),children.data(),nullptr,IID_PPV_ARGS(&data)))){
+        DWORD effect=0;
+        SHDoDragDrop(mainWin,data,nullptr,DROPEFFECT_COPY,&effect);
+        data->Release();
+    }
+    CoTaskMemFree(parent);
+    for(auto p:items)CoTaskMemFree(p);
+}
 void contextMenu(){
     if(!loaded())return;
     HMENU m=CreatePopupMenu();POINT pt{};GetCursorPos(&pt);
@@ -428,6 +471,7 @@ void notify(NMHDR* n){
     case LVN_ITEMCHANGED:case LVN_ODSTATECHANGED:
         if(!refreshing)commands();
         break;
+    case LVN_BEGINDRAG:dragSelection();break;
     case NM_DBLCLK:case NM_RETURN:
         if(selection()>=0)PostMessageW(mainWin,WM_COMMAND,OPENITEM,0);
         break;
@@ -539,8 +583,9 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show){
     MSG msg{};
     while(GetMessageW(&msg,nullptr,0,0)>0){
         bool typing=GetFocus()==search||GetFocus()==address;
-        if(typing&&msg.message==WM_KEYDOWN&&msg.wParam==VK_ESCAPE){SetWindowTextW(search,L"");SetFocus(list);continue;}
-        if(!typing&&TranslateAcceleratorW(h,accel,&msg))continue;
+        if(msg.message==WM_KEYDOWN&&msg.wParam==VK_ESCAPE&&(typing||GetWindowTextLengthW(search))){SetWindowTextW(search,L"");SetFocus(list);continue;}
+        bool global=msg.message==WM_KEYDOWN&&(GetKeyState(VK_CONTROL)&0x8000)&&msg.wParam!='A'&&msg.wParam!='C';
+        if((!typing||global)&&TranslateAcceleratorW(h,accel,&msg))continue;
         if(msg.message==WM_KEYDOWN&&msg.wParam==VK_TAB&&IsDialogMessageW(h,&msg))continue;
         TranslateMessage(&msg);DispatchMessageW(&msg);
     }
