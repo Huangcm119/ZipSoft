@@ -1,0 +1,9 @@
+/build*/
+/deps/
+/dist/
+/research/
+/installer/ChineseSimplified.isl
+*.user
+/.vs/
+/.vscode/
+*.log
