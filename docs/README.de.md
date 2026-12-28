@@ -1,0 +1,25 @@
+# ZipSoft 0.1.0
+
+[简体中文](../README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+
+**Testversion für Windows x64 · Oberfläche auf vereinfachtem Chinesisch**
+
+ZipSoft ist ein schlankes Archivprogramm auf Basis von C++20 und Win32. Es läuft offline, ohne Werbung, Konto, Abo oder Hintergrunddienst.
+
+## Erste Schritte
+
+- Ein Archiv ins Fenster ziehen oder mit `Ctrl+O` öffnen. `Ctrl+F` durchsucht das gesamte Archiv, `Esc` beendet die Suche.
+- Mit `Ctrl+N` ein ZIP- oder 7z-Archiv erstellen. Beide Formate unterstützen AES-256. Bei 7z lassen sich auch Dateinamen verschlüsseln und Archive aufteilen.
+- Einträge auswählen und mit `Ctrl+E` entpacken. Bei Namenskonflikten vergibt ZipSoft standardmäßig einen neuen Namen. Die intelligente Extraktion legt für mehrere lose Einträge einen Ordner an.
+- In einfachen ZIP-Dateien mit `Ins` hinzufügen, mit `F2` umbenennen und mit `Del` löschen. Verschlüsselte, kommentierte und mehrteilige Archive sowie solche mit manuell gewählter Zeichencodierung sind schreibgeschützt.
+- `Ctrl+T` prüft die Integrität. Es gibt keinen Malware-Scan. Für ZIP und TAR kann die Zeichencodierung angepasst werden.
+
+Lesbar sind auch RAR, RAR5, TAR, TGZ, TBZ2, TXZ, GZ, XZ, ISO, CAB, LZH und einige ZIPX-Varianten. Alle Teile im selben Ordner ablegen und `.7z.001` oder bei einem geteilten Standard-ZIP die letzte `.zip` öffnen.
+
+## Kompilieren und installieren
+
+[Build-Anleitung](BUILD.md) befolgen und `.\build.ps1 -Package` ausführen. Das unsignierte Installationsprogramm in `dist` installiert für den aktuellen Benutzer. Unter Windows 11 erscheinen die klassischen Befehle unter „Weitere Optionen anzeigen“. Standard-Apps müssen in Windows bestätigt werden.
+
+Nur die Dokumentation ist mehrsprachig. Beim Herausziehen sind unverschlüsselte Einträge bis insgesamt 512 MiB möglich. Änderungen an temporären Kopien werden nicht ins Archiv übernommen. Wichtige Daten sichern und [Fehlerberichte](https://github.com/Huangcm119/ZipSoft/issues) ohne private Inhalte einreichen.
+
+Der eigene Quellcode steht unter der [MIT-Lizenz](../LICENSE). Für 7-Zip 26.06 gelten LGPL, BSD und zusätzliche unRAR-Bedingungen. Das Installationsprogramm enthält den zugehörigen Quellcode. Siehe [Drittanbieter](../THIRD_PARTY.md).
